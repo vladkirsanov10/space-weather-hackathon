@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Зоряні історії: Космічна погода</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(135deg, #1e003e, #00b7eb, #ff00ff);
+            color: #ffffff;
+            padding: 20px;
+            line-height: 1.6;
+            position: relative;
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.5;
+            animation: twinkle 3s infinite alternate;
+            z-index: -1;
+        }
+        .book {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0, 0, 50, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+            text-align: center;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        .book h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #ff00ff, #00ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+        }
+        .book img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #00ccff;
+            animation: auroraGlow 2s infinite alternate;
+        }
+        .book p {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin: 20px;
+            text-align: left;
+            color: #e0ffff;
+        }
+        .highlight {
+            background: linear-gradient(45deg, #ff66cc, #66ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+        }
+        .api-data {
+            font-size: 1.2em;
+            color: #ffcc00;
+            margin-top: 30px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes auroraGlow {
+            from { box-shadow: 0 0 10px #00ff88, 0 0 20px #ff00ff; }
+            to { box-shadow: 0 0 20px #00ff88, 0 0 30px #ff00ff; }
+        }
+        @keyframes twinkle {
+            from { opacity: 0.3; }
+            to { opacity: 0.7; }
+        }
+        @media (max-width: 600px) {
+            .book h1 { font-size: 2em; }
+            .book p { font-size: 1.1em; }
+            .book { padding: 15px; }
+            .api-data { font-size: 1em; }
+        }
+.star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 5px 1px rgba(255, 255, 255, 0.8);
+    animation: blink 2s infinite alternate, drift 10s infinite linear;
+    z-index: -1;
+}
+@keyframes blink {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+    100% { opacity: 0.2; transform: scale(0.8); }
+}
+@keyframes drift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(10px, 10px); }
+}
+
+.clickable-word {
+    background: linear-gradient(45deg, #ff66cc, #66ccff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-decoration: none;
+    transition: text-shadow 0.3s ease;
+}
+.clickable-word:hover {
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+}
+
+.youtube-video {
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    border-radius: 15px;
+    border: 3px solid #00ccff;
+    animation: auroraGlow 2s infinite alternate;
+    margin: 20px auto;
+    display: block;
+}
+@media (max-width: 850px) {
+    .youtube-video {
+        max-width: 90%;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+
+<nav style="text-align: center; margin-bottom: 20px;">
+    <a href="#intro" style="color: #00ccff; font-size: 1.2em; margin: 0 15px; text-decoration: none;">Вступ</a>
+    <a href="#challenges" style="color: #00ccff; font-size: 1.2em; margin: 0 15px; text-decoration: none;">Виклики</a>
+    <a href="#impact" style="color: #00ccff; font-size: 1.2em; margin: 0 15px; text-decoration: none;">Вплив</a>
+    <a href="#finale" style="color: #00ccff; font-size: 1.2em; margin: 0 15px; text-decoration: none;">Фінал</a>
+    <a href="#cme-data" style="color: #00ccff; font-size: 1.2em; margin: 0 15px; text-decoration: none;">Дані CME</a>
+</nav>
+
+    <div class="book">
+        <p>Автори: Кірсанов Владислав, Гришенко Вероніка, Руженников Савелій, Починок Юрій</p>
+        <h1>Полювання на сяйво: Пригоди Алекса</h1>
+        <p id="intro">Жив-був у затишному містечку біля Північного полярного кола фотограф на ім’я Алекс. Йому було 35 років, і він обожнював фотографувати дива природи. Але найулюбленішим заняттям Алекса було ловити камерою магічні вогні в небі — <a href="https://universemagazine.com/shho-take-polyarni-syajva-i-yak-vony-vyglyadayut-na-riznyh-planetah-sonyachnoyi-systemy/?srsltid=AfmBOop8d2Mw1WAMKaH6wtR6BZefgwCnXb8613pKesxOsypIG2GRPd2b" class="clickable-word" title="Полярні сяйва — це світлові шоу в небі, викликані зарядженими частинками" target="_blank" rel="noopener noreferrer">полярні сяйва</a>, які ще називають Північним сяйвом. Ці мерехтливі зелені, рожеві та фіолетові смуги танцювали, наче космічна вечірка, і Алекс ганявся за ними по всьому світу, щоб зробити знімки, від яких усі казали: «Ого!» Але чому з’являються ці вогні? Дітки, це все через <a href="https://science.nasa.gov/heliophysics/focus-areas/space-weather/" class="clickable-word" title="Космічна погода — це зміни в космосі через активність Сонця" target="_blank" rel="noopener noreferrer">космічну погоду</a>. Космічна погода — це наче погода на Землі, але в космосі! Її викликає активність на Сонці, яке знаходиться дуже далеко — аж за 150 мільйонів кілометрів від нас. Сонце викидає спалахи енергії, наприклад, <a href="https://www.nasa.gov/mission_pages/sunearth/spaceweather/index.html" class="clickable-word" title="Сонячні спалахи — це потужні вибухи на Сонці" target="_blank" rel="noopener noreferrer">сонячні спалахи</a> (великі вибухи світла і радіації) або <a href="https://science.nasa.gov/sun/solar-storms-and-flares/" class="clickable-word" title="CME — це хмари заряджених частинок від Сонця" target="_blank" rel="noopener noreferrer">корональні викиди маси (CME)</a> — величезні хмари заряджених частинок, що мчать космосом із шаленою швидкістю. Коли ці частинки досягають Землі, вони взаємодіють із магнітним полем і атмосферою нашої планети, створюючи дивовижні ефекти... але іноді й проблеми.</p>
+        <img src="images/sun_explosion1.jpg" alt="Вибух Сонця">
+        <p id="challenges">Алекс познайомився з космічною погодою ще в дитинстві, коли дивився на сяйво з двору. Тепер, як професійний фотограф, він використовує додатки та сайти NASA, щоб передбачити, коли може вдарити сонячна буря. Ці бурі — частина космічної погоди, і вони роблять полярні сяйва яскравішими та помітнішими. Але ганятися за ними нелегко! Алекс стикається з труднощами: крижаними ночами (іноді -30°C!), довгими поїздками у віддалені місця та годинами чекання в темряві. А ще космічна погода буває непередбачуваною: то небо чисте, то раптом прилітає CME і запалює все небо! Однієї зоряної ночі Алекс отримав сповіщення: на Сонці стався потужний спалах, і корональний викид маси мчить до Землі. «Це може бути найяскравіше сяйво в історії!» — подумав Алекс, хапаючи камеру, штатив і теплі чоботи. Поки він їхав на пагорб подалі від міських вогнів, Алекс думав, як ця космічна погода впливає на всіх.</p>
+        <img src="images/alex.png" alt="Алекс-фотограф">
+        <p id="impact">Бо космічна погода — це не лише гарні вогні. Вона впливає на наше життя по-різному: <br>- <span class="highlight">Чарівні сяйва</span>: Заряджені частинки від Сонця врізаються в атмосферу Землі, збуджуючи гази, як кисень і азот, які світяться, наче природний феєрверк. Алекс це любить — завдяки цьому він створює приголомшливі фото, які надихають дітей дізнаватися про космос! <br>- <span class="highlight">Технічні проблеми</span>: Сильна космічна погода може пошкодити супутники на орбіті, через що GPS глючить. Уявіть, якби навігація Алекса збилася дорогою до місця зйомки — він міг би заблукати! Вона також порушує радіосигнали, тож пілотам літаків треба бути обережними, а електромережі можуть блимати чи навіть вимикатися, як сталося під час великої бурі в Канаді 1989 року. <br>- <span class="highlight">Вплив на людей</span>: Фермери хвилюються, що сонячні бурі вплинуть на їхні електричні системи поливу. Айтівці, які підтримують інтернет, захищають сервери від радіаційних сплесків. Рибалки в морі можуть втратити радіозв’язок під час геомагнітної бурі. А для астронавтів на Міжнародній космічній станції космічна погода означає додаткову радіацію, тож вони ховаються в безпечніших частинах станції.</p>
+        <img src="images/sun_explosion2.jpg" alt="Вплив на Землю">
+        <p id="finale">Коли Алекс розставив камеру, небо вибухнуло кольорами! Зелені хвилі гойдалися, наче хвіст дракона, а фіолетові завіси махали привіт. Клац, клац — Алекс знімав усе. Але раптом його телефон втратив сигнал — це космічна погода пустувала, зачіпаючи супутники. «Ого, цей CME — справжній бешкетник!» — засміявся Алекс, відчуваючи захват і трепет. Прямо космічна погода робила роботу Алекса захопливою, адже створювала епічні сяйва для зйомки. Непрямо вона впливала на його життя: без сигналу не подзвониш додому, а сильна буря могла б затримати рейси для наступної пригоди. Але Алекс не переймався — ці космічні події нагадували, як ми пов’язані з Сонцем і космосом. Зрештою, фото Алекса стали вірусними, навчаючи дітей у всьому світі про космічну погоду. «Це не просто бурі в космосі, — казав Алекс. — Це нагадування, що наша блакитна планета — частина величезного, захопливого всесвіту!» І жили вони довго і щасливо під пильним оком Сонця.</p>
+        <img src="images/polar_lights.jpg" alt="Щасливий фінал">
+        <button id="refresh-cme" style="font-family: 'Comic Neue', cursive; font-size: 1.2em; padding: 10px 20px; margin: 20px auto; background: linear-gradient(45deg, #ff66cc, #66ccff); color: #fff; border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 0 10px rgba(0, 255, 255, 0.8);">Оновити дані CME</button>
+        <p class="api-data" id="cme-data"></p>
+        <p class="api-data" id="flare-data">Завантаження даних про сонячні спалахи...</p>
+        <p>Відео для закріплення від NASA</p>
+        <iframe class="youtube-video" width="700" height="600" src="https://www.youtube.com/embed/Q2hOv6fcL48" title="Полярні сяйва від NASA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <script>
+        function createStars() {
+            const numStars = 50;
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                document.body.appendChild(star);
+            }
+        }
+
+        function fetchCMEData() {
+            document.getElementById('cme-data').innerText = 'Завантаження даних про космічну погоду...';
+            fetch('https://api.nasa.gov/DONKI/CME?api_key=NCTPl9NwhQPI9ljVZowSbf5FEYhXKskx6iTJe1bA')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Дані API:', data);
+                    const latestCME = data[0];
+                    if (latestCME && latestCME.cmeAnalyses && latestCME.cmeAnalyses[0]) {
+                        const cmeTime = latestCME.startTime || 'невідомо';
+                        const cmeSpeed = latestCME.cmeAnalyses[0].speed || 'невідомо';
+                        document.getElementById('cme-data').innerText = 
+                            `Останній CME зафіксовано: ${cmeTime}, швидкість: ${cmeSpeed} км/с`;
+                    } else {
+                        document.getElementById('cme-data').innerText = 
+                            'Дані про CME тимчасово недоступні.';
+                    }
+                })
+                .catch(error => {
+                    console.error('Помилка API:', error);
+                    document.getElementById('cme-data').innerText = 
+                        'Не вдалося завантажити дані про космічну погоду.';
+                });
+        }
+
+        function fetchFlareData() {
+            document.getElementById('flare-data').innerText = 'Завантаження даних про сонячні спалахи...';
+            fetch('https://api.nasa.gov/DONKI/FLR?api_key=NCTPl9NwhQPI9ljVZowSbf5FEYhXKskx6iTJe1bA')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Дані про спалахи:', data);
+                    const latestFlare = data[0];
+                    if (latestFlare) {
+                        const flareTime = latestFlare.beginTime || 'невідомо';
+                        const flareClass = latestFlare.classType || 'невідомо';
+                        document.getElementById('flare-data').innerText = 
+                            `Останній сонячний спалах: ${flareTime}, клас: ${flareClass}`;
+                    } else {
+                        document.getElementById('flare-data').innerText = 
+                            'Дані про спалахи тимчасово недоступні.';
+                    }
+                })
+                .catch(error => {
+                    console.error('Помилка API спалахів:', error);
+                    document.getElementById('flare-data').innerText = 
+                        'Не вдалося завантажити дані про сонячні спалахи.';
+                });
+        }
+
+        // Початковий виклик обох функцій
+        fetchCMEData();
+        fetchFlareData();
+
+        // Додавання події для одночасного оновлення обох даних
+        document.getElementById('refresh-cme').addEventListener('click', function() {
+            fetchCMEData();
+            fetchFlareData();
+        });
+
+        createStars();
+    </script>
+</body>
+</html>
